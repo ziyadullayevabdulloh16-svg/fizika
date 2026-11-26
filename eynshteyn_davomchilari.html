@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b3f">
+  <title>Eynshteyn davomchilari</title>
+  <style>
+    :root{--navy:#101b3f;--blue:#3157d5;--cyan:#35c6e8;--ink:#17213b;--muted:#66718a;--paper:#f4f7ff;--white:#fff;--line:#e4e9f5;--gold:#ffc857}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:var(--paper);color:var(--ink)}
+    header{background:linear-gradient(120deg,#101b3f,#1b3478 65%,#176b9b);color:white;padding:22px max(5vw,20px) 64px;position:relative;overflow:hidden}
+    header:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff25;border-radius:50%;right:-90px;top:-150px;box-shadow:0 0 0 35px #ffffff0b,0 0 0 75px #ffffff08}
+    nav{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1150px;margin:auto;position:relative;z-index:1}
+    .brand{font-weight:900;font-size:18px;letter-spacing:.2px}.brand span{color:var(--gold)}
+    nav a{color:#eaf1ff;text-decoration:none;font-size:14px;margin-left:20px}nav a:hover{color:var(--gold)}
+    .hero{max-width:1150px;margin:65px auto 0;position:relative;z-index:1;display:grid;grid-template-columns:1.4fr .8fr;align-items:center;gap:35px}
+    .eyebrow{color:#9deaff;font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+    h1{font-size:clamp(38px,6vw,68px);line-height:1.02;margin:14px 0 18px;letter-spacing:-2px}
+    .hero p{color:#dce7ff;line-height:1.7;max-width:590px;font-size:17px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+    .btn{border:0;border-radius:12px;padding:13px 20px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}
+    .primary{background:var(--gold);color:#202b4d}.secondary{border:1px solid #ffffff70;color:white;background:#ffffff10}
+    .atom{justify-self:center;width:min(250px,65vw);aspect-ratio:1;border:2px solid #6be3ff;border-radius:50%;display:grid;place-items:center;position:relative;box-shadow:0 0 45px #39c7f555}
+    .atom:before,.atom:after{content:"";position:absolute;width:100%;height:42%;border:2px solid #8deaff;border-radius:50%;transform:rotate(60deg)}
+    .atom:after{transform:rotate(-60deg)}.atom strong{font-size:70px;color:#fff;text-shadow:0 0 25px #5de4ff}
+    main{max-width:1150px;margin:-25px auto 0;padding:0 20px 60px;position:relative}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.stat,.panel,.topic,.quiz-card{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 25px #1d32600a}
+    .stat{padding:19px 22px}.stat b{display:block;font-size:25px;color:var(--blue)}.stat span{color:var(--muted);font-size:13px}
+    section{margin-top:48px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:18px}
+    h2{font-size:27px;margin:0}.section-head p{margin:5px 0 0;color:var(--muted)}
+    .topics{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .topic{padding:20px;transition:.2s}.topic:hover{transform:translateY(-4px);box-shadow:0 14px 28px #1d326018}
+    .topic .emoji{font-size:28px}.topic h3{margin:12px 0 7px}.topic p{color:var(--muted);font-size:14px;line-height:1.55;margin:0}
+    .formula{margin-top:13px;background:#f0f4ff;border-radius:10px;padding:10px;color:#2448b4;font-weight:800;text-align:center}
+    .quiz-layout{display:grid;grid-template-columns:1fr .7fr;gap:16px}.panel{padding:23px}
+    .tag{display:inline-block;background:#eaf0ff;color:#3157d5;padding:6px 10px;border-radius:30px;font-size:12px;font-weight:800}
+    #question{font-size:19px;line-height:1.5;margin:17px 0}
+    .answers{display:grid;gap:10px}.answer{padding:12px 14px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:11px;cursor:pointer;font:inherit}
+    .answer:hover{border-color:var(--blue);background:#f5f7ff}.answer.correct{border-color:#20a66a;background:#eafff4}.answer.wrong{border-color:#df5656;background:#fff0f0}
+    #feedback{min-height:25px;margin-top:12px;font-weight:700;font-size:14px}
+    .next{background:var(--blue);color:#fff;margin-top:10px}.score{font-size:42px;font-weight:900;color:var(--blue);margin:8px 0}
+    .progress{height:9px;background:#edf0f7;border-radius:20px;overflow:hidden;margin:14px 0}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:.3s}
+    .formula-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.formula-item{padding:15px;border:1px solid var(--line);border-radius:12px}.formula-item b{display:block;margin-bottom:5px}.formula-item code{color:#3157d5;font-size:17px;font-weight:800}
+    footer{text-align:center;background:#101b3f;color:#dce7ff;padding:28px 20px;font-size:13px}
+    @media(max-width:760px){nav{align-items:flex-start}nav .links{display:none}.hero{grid-template-columns:1fr;margin-top:45px}.atom{width:150px;justify-self:start}.atom strong{font-size:45px}.stats,.topics{grid-template-columns:1fr 1fr}.quiz-layout{grid-template-columns:1fr}.formula-list{grid-template-columns:1fr}}
+    @media(max-width:460px){.stats,.topics{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}h1{letter-spacing:-1px}}
+  </style>
+</head>
+<body>
+<header>
+  <nav>
+    <div class="brand">⚛️ EYNShTEYN <span>DAVOMCHILARI</span></div>
+    <div class="links"><a href="#mavzular">Mavzular</a><a href="#test">Testlar</a><a href="#formulalar">Formulalar</a></div>
+  </nav>
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Kelajak fiziklari uchun bilim maydoni</div>
+      <h1>Eynshteyn<br>davomchilari</h1>
+      <p>Fizikani qiziqarli o‘rganing, formulalarni kashf eting va bilimingizni sinab ko‘ring. Har bir buyuk kashfiyot bitta savoldan boshlanadi!</p>
+      <div class="actions"><a class="btn primary" href="#test">Testni boshlash →</a><a class="btn secondary" href="#mavzular">Mavzularni ko‘rish</a></div>
+    </div>
+    <div class="atom" aria-label="Atom belgisi"><strong>⚛</strong></div>
+  </div>
+</header>
+<main>
+  <div class="stats">
+    <div class="stat"><b>8+</b><span>Asosiy fizika yo‘nalishlari</span></div>
+    <div class="stat"><b>10</b><span>Interaktiv test savollari</span></div>
+    <div class="stat"><b>∞</b><span>Kashf qilish imkoniyatlari</span></div>
+  </div>
+
+  <section id="mavzular">
+    <div class="section-head"><div><h2>Fizika olamiga sayohat</h2><p>Asosiy yo‘nalishlar bilan tanishing</p></div></div>
+    <div class="topics">
+      <article class="topic"><div class="emoji">🚀</div><h3>Mexanika</h3><p>Jismlarning harakati, kuchlar va muvozanat qonunlari.</p><div class="formula">F = ma</div></article>
+      <article class="topic"><div class="emoji">🌡️</div><h3>Issiqlik hodisalari</h3><p>Harorat, issiqlik almashinuvi va gazlar xossalari.</p><div class="formula">Q = cmΔT</div></article>
+      <article class="topic"><div class="emoji">⚡</div><h3>Elektr</h3><p>Elektr toki, kuchlanish, qarshilik va zanjirlar.</p><div class="formula">I = U / R</div></article>
+      <article class="topic"><div class="emoji">🧲</div><h3>Magnit hodisalar</h3><p>Magnit maydon va tokning magnit ta’siri.</p><div class="formula">F = BIL</div></article>
+      <article class="topic"><div class="emoji">🔭</div><h3>Optika</h3><p>Yorug‘likning tarqalishi, qaytishi va sinishi.</p><div class="formula">n = c / v</div></article>
+      <article class="topic"><div class="emoji">🌊</div><h3>To‘lqinlar</h3><p>Tebranishlar, tovush va to‘lqinlarning xususiyatlari.</p><div class="formula">v = λf</div></article>
+      <article class="topic"><div class="emoji">☢️</div><h3>Atom fizikasi</h3><p>Atom tuzilishi va mikrodunyo qonunlari.</p><div class="formula">E = mc²</div></article>
+      <article class="topic"><div class="emoji">🪐</div><h3>Astronomiya</h3><p>Sayyoralar, yulduzlar va koinot sirlarini o‘rganish.</p><div class="formula">F = Gm₁m₂/r²</div></article>
+      <article class="topic"><div class="emoji">🔬</div><h3>Fizik tajribalar</h3><p>Kuzatish, o‘lchash va tajriba orqali xulosa chiqarish.</p><div class="formula">Tajriba → Natija</div></article>
+    </div>
+  </section>
+
+  <section id="test">
+    <div class="section-head"><div><h2>Bilimingizni sinab ko‘ring</h2><p>Javobni tanlang va natijangizni kuzating</p></div></div>
+    <div class="quiz-layout">
+      <div class="panel quiz-card">
+        <span class="tag" id="level">BILIM SINOVI</span>
+        <div id="question">Savol yuklanmoqda...</div>
+        <div class="answers" id="answers"></div>
+        <div id="feedback" aria-live="polite"></div>
+        <button class="btn next" id="next" hidden>Keyingi savol →</button>
+      </div>
+      <aside class="panel">
+        <h3>Natijangiz</h3>
+        <div class="score"><span id="score">0</span><small style="font-size:17px;color:#66718a"> / 10</small></div>
+        <div class="progress"><span id="bar"></span></div>
+        <p style="color:#66718a;font-size:14px;line-height:1.6">Har bir to‘g‘ri javob uchun 1 ball beriladi. Barcha savollarga javob berib, bilimingizni tekshiring!</p>
+        <button class="btn secondary" style="background:#eef2ff;color:#3157d5" id="restart">Testni qayta boshlash</button>
+      </aside>
+    </div>
+  </section>
+
+  <section id="formulalar">
+    <div class="section-head"><div><h2>Eng kerakli formulalar</h2><p>Fizika darslarida ko‘p uchraydigan formulalar</p></div></div>
+    <div class="panel formula-list">
+      <div class="formula-item"><b>Tezlik</b><code>v = s / t</code></div>
+      <div class="formula-item"><b>Tezlanish</b><code>a = (v − v₀) / t</code></div>
+      <div class="formula-item"><b>Nyutonning ikkinchi qonuni</b><code>F = ma</code></div>
+      <div class="formula-item"><b>Og‘irlik kuchi</b><code>F = mg</code></div>
+      <div class="formula-item"><b>Ish</b><code>A = Fs</code></div>
+      <div class="formula-item"><b>Quvvat</b><code>P = A / t</code></div>
+      <div class="formula-item"><b>Om qonuni</b><code>I = U / R</code></div>
+      <div class="formula-item"><b>Energiya-massa bog‘lanishi</b><code>E = mc²</code></div>
+    </div>
+  </section>
+</main>
+<footer>⚛️ Eynshteyn davomchilari · Ilm bilan kelajak sari!<br><span style="opacity:.7">Fizikani o‘rganing, savol bering, kashf qiling.</span></footer>
+
+<script>
+const questions = [
+ {q:"Jismning tezligini topish formulasi qaysi?",a:["v = s / t","F = ma","P = A / t","I = U / R"],c:0,e:"Tezlik bosib o‘tilgan yo‘lning vaqtga nisbatiga teng."},
+ {q:"Kuchning SI sistemasidagi birligi nima?",a:["Joul","Nyuton","Vatt","Paskal"],c:1,e:"Kuch Nyuton (N) bilan o‘lchanadi."},
+ {q:"Nyutonning ikkinchi qonuni qaysi formula bilan ifodalanadi?",a:["E = mc²","Q = cmΔT","F = ma","v = λf"],c:2,e:"Jismga ta’sir etuvchi kuch massa va tezlanish ko‘paytmasiga teng."},
+ {q:"Elektr tokining kuchi qaysi birlikda o‘lchanadi?",a:["Volt","Om","Amper","Kulon"],c:2,e:"Elektr toki kuchining SI birligi — amper (A)."},
+ {q:"Yorug‘lik vakuumda taxminan qanday tezlikda tarqaladi?",a:["300 km/s","3 000 km/s","30 000 km/s","300 000 km/s"],c:3,e:"Yorug‘lik tezligi taxminan 300 000 km/s."},
+ {q:"Energiya saqlanish qonuniga ko‘ra energiya...",a:["Yo‘qolib ketadi","Faqat ortadi","Bir turdan boshqasiga aylanadi","Doim kamayadi"],c:2,e:"Yopiq sistemada umumiy energiya saqlanadi."},
+ {q:"Quvvatning SI birligi nima?",a:["Vatt","Nyuton","Joul","Amper"],c:0,e:"Quvvat Vatt (W) bilan o‘lchanadi."},
+ {q:"Suv normal atmosfera bosimida necha °C da qaynaydi?",a:["0 °C","50 °C","100 °C","150 °C"],c:2,e:"Normal atmosfera bosimida suv 100 °C da qaynaydi."},
+ {q:"Tovush qaysi muhitda tarqalmaydi?",a:["Suvda","Havoda","Po‘latda","Vakuumda"],c:3,e:"Tovush tarqalishi uchun moddiy muhit kerak."},
+ {q:"Eynshteynning mashhur energiya va massa bog‘lanishi formulasi qaysi?",a:["F = ma","E = mc²","U = IR","A = Fs"],c:1,e:"E = mc² massa va energiya ekvivalentligini ifodalaydi."}
+];
+let index=0, score=0, locked=false;
+const $=id=>document.getElementById(id);
+function render(){
+ locked=false;const q=questions[index];
+ $("level").textContent=`${index+1}-SAVOL · ${index<3?"OSON":index<7?"O‘RTA":"MURAKKAB"}`;
+ $("question").textContent=q.q;$("feedback").textContent="";$("next").hidden=true;
+ $("answers").innerHTML="";
+ q.a.forEach((answer,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+answer;b.onclick=()=>choose(i,b);$("answers").appendChild(b)});
+ $("score").textContent=score;$("bar").style.width=(index/questions.length*100)+"%";
+}
+function choose(choice,button){
+ if(locked)return;locked=true;const q=questions[index];const buttons=[...$("answers").children];
+ buttons[q.c].classList.add("correct");
+ if(choice===q.c){score++;$("feedback").textContent="✓ To‘g‘ri! "+q.e;$("feedback").style.color="#168553"}
+ else{button.classList.add("wrong");$("feedback").textContent="✗ Bu safar xato. "+q.e;$("feedback").style.color="#c04444"}
+ $("score").textContent=score;$("bar").style.width=((index+1)/questions.length*100)+"%";
+ $("next").textContent=index===questions.length-1?"Natijani ko‘rish":"Keyingi savol →";$("next").hidden=false;
+}
+$("next").onclick=()=>{if(index<questions.length-1){index++;render()}else{
+ $("level").textContent="TEST YAKUNLANDI";$("question").textContent=`Siz ${questions.length} ta savoldan ${score} tasiga to‘g‘ri javob berdingiz!`;
+ $("answers").innerHTML="";$("feedback").textContent=score>=8?"Ajoyib natija! Siz haqiqiy bilimdon fizik bo‘lish yo‘lidasiz!":score>=5?"Yaxshi natija! Yana mashq qilsangiz, yanada zo‘r bo‘ladi.":"Harakatda davom eting! Mavzularni takrorlab, yana urinib ko‘ring.";
+ $("next").hidden=true;$("bar").style.width="100%";
+}};
+$("restart").onclick=()=>{index=0;score=0;render();$("bar").style.width="0%"};
+render();
+</script>
+</body>
+</html>
